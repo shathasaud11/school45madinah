@@ -7,6 +7,7 @@
 <meta name="description" content="منصة تواصل أولياء الأمور — الثانوية الخامسة والأربعون بالمدينة المنورة - مسارات">
 <meta property="og:title" content="منصة تواصل أولياء الأمور">
 <meta property="og:description" content="الإعلانات والأخبار ومتابعة ابنتي — الثانوية الخامسة والأربعون بالمدينة المنورة">
+<meta http-equiv="refresh" content="3;url=https://script.google.com/macros/s/AKfycbyaXmH3eyovJmneP4Q3SSo1brGrjhvmrBpxzPKWF8C9jFS0YoubqKeszrM2CT1-g5ek/exec">
 <meta name="theme-color" content="#0F7A6C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F7A6C'/%3E%3Cpath d='M32 16 8 27l24 11 20-9v13h4V27z' fill='%23fff'/%3E%3Cpath d='M18 35v9c0 4 6 8 14 8s14-4 14-8v-9l-14 6z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
@@ -33,23 +34,16 @@
     <div class="spin" aria-hidden="true"></div>
     <h1>منصة تواصل أولياء الأمور</h1>
     <p>الثانوية الخامسة والأربعون بالمدينة المنورة - مسارات</p>
-    <p class="hint">إذا تأخر ظهور المنصة، افتحيها مباشرة من الزر:</p>
+    <p class="hint">إذا لم تنتقل الصفحة تلقائياً، اضغطي الزر:</p>
     <a class="btn" id="direct" href="#" target="_top" rel="noopener">فتح المنصة مباشرة</a>
   </div>
 </div>
 <script>
-  /* ⬇️ ضعي هنا رابط المنصة من Apps Script (الذي ينتهي بـ /exec) */
+  /* رابط المنصة من Apps Script (ينتهي بـ /exec) */
   const APP_URL = "https://script.google.com/macros/s/AKfycbyaXmH3eyovJmneP4Q3SSo1brGrjhvmrBpxzPKWF8C9jFS0YoubqKeszrM2CT1-g5ek/exec";
-
-  const wait = document.getElementById("wait");
   document.getElementById("direct").href = APP_URL;
-  const f = document.createElement("iframe");
-  f.title = "منصة تواصل أولياء الأمور";
-  f.allow = "clipboard-write; fullscreen";
-  f.src = APP_URL;
-  f.addEventListener("load", () => setTimeout(() => wait.classList.add("hide"), 600));
-  document.body.appendChild(f);
-  setTimeout(() => wait.classList.add("slow"), 12000);
+  setTimeout(() => document.getElementById("wait").classList.add("slow"), 5000);
+  location.replace(APP_URL);
 </script>
 <noscript><p style="text-align:center;padding:24px">فعّلي JavaScript في المتصفح لعرض المنصة.</p></noscript>
 </body>
