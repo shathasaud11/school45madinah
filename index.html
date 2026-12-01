@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة تواصل أولياء الأمور</title>
+<meta name="description" content="منصة تواصل أولياء الأمور — الثانوية الخامسة والأربعون بالمدينة المنورة - مسارات">
+<meta property="og:title" content="منصة تواصل أولياء الأمور">
+<meta property="og:description" content="الإعلانات والأخبار ومتابعة ابنتي — الثانوية الخامسة والأربعون بالمدينة المنورة">
+<meta name="theme-color" content="#0F7A6C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F7A6C'/%3E%3Cpath d='M32 16 8 27l24 11 20-9v13h4V27z' fill='%23fff'/%3E%3Cpath d='M18 35v9c0 4 6 8 14 8s14-4 14-8v-9l-14 6z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{--brand:#0F7A6C;--bg:#F4F8FC;--ink:#13232E;--muted:#5A6D79}
+  @media (prefers-color-scheme:dark){:root{--bg:#0D1820;--ink:#E6F0F5;--muted:#94A8B5}}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  #wait{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);transition:opacity .4s;z-index:2;padding:16px;text-align:center}
+  #wait.hide{opacity:0;pointer-events:none}
+  .box{display:grid;gap:14px;justify-items:center;max-width:360px}
+  .spin{width:46px;height:46px;border-radius:50%;border:4px solid color-mix(in srgb,var(--brand) 20%,transparent);border-top-color:var(--brand);animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(1turn)}}
+  h1{font-size:19px;margin:0}
+  p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+  a.btn{display:none;background:var(--brand);color:#fff;text-decoration:none;padding:11px 20px;border-radius:12px;font-weight:700;font-size:15px}
+  #wait.slow a.btn{display:inline-block}
+  #wait.slow .hint{display:block}
+  .hint{display:none}
+</style>
+</head>
+<body>
+<div id="wait">
+  <div class="box">
+    <div class="spin" aria-hidden="true"></div>
+    <h1>منصة تواصل أولياء الأمور</h1>
+    <p>الثانوية الخامسة والأربعون بالمدينة المنورة - مسارات</p>
+    <p class="hint">إذا تأخر ظهور المنصة، افتحيها مباشرة من الزر:</p>
+    <a class="btn" id="direct" href="#" target="_top" rel="noopener">فتح المنصة مباشرة</a>
+  </div>
+</div>
+<script>
+  /* ⬇️ ضعي هنا رابط المنصة من Apps Script (الذي ينتهي بـ /exec) */
+  const APP_URL = "https://script.google.com/macros/s/AKfycbyaXmH3eyovJmneP4Q3SSo1brGrjhvmrBpxzPKWF8C9jFS0YoubqKeszrM2CT1-g5ek/exec";
+
+  const wait = document.getElementById("wait");
+  document.getElementById("direct").href = APP_URL;
+  const f = document.createElement("iframe");
+  f.title = "منصة تواصل أولياء الأمور";
+  f.allow = "clipboard-write; fullscreen";
+  f.src = APP_URL;
+  f.addEventListener("load", () => setTimeout(() => wait.classList.add("hide"), 600));
+  document.body.appendChild(f);
+  setTimeout(() => wait.classList.add("slow"), 12000);
+</script>
+<noscript><p style="text-align:center;padding:24px">فعّلي JavaScript في المتصفح لعرض المنصة.</p></noscript>
+</body>
+</html>
